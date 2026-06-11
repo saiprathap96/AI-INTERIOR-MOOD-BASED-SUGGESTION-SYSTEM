@@ -1,0 +1,27 @@
+{
+  "name": "ai-moodboard-backend",
+  "version": "1.0.0",
+  "description": "Backend for AI Interior Mood Board Suggestion - Sri Venkata Sai Furniture Works",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate": "npx prisma migrate dev --name init",
+    "generate": "npx prisma generate",
+    "seed": "node prisma/seed.js",
+    "test": "jest --testEnvironment=node"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "@prisma/client": "^5.22.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.7",
+    "prisma": "^5.22.0",
+    "supertest": "^7.0.0"
+  }
+}

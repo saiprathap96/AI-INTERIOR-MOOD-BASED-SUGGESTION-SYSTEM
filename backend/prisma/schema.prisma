@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Generation {
+  id             String    @id @default(cuid())
+  roomType       String
+  colourPreference String
+  budget         Float
+  primaryContext String
+  requirements   String
+  constraints    String
+  aiResponse     String
+  promptVersion  String    @default("v1.0")
+  responseTimeMs Int
+  createdAt      DateTime  @default(now())
+  feedbacks      Feedback[]
+}
+
+model Feedback {
+  id           String     @id @default(cuid())
+  generationId String
+  generation   Generation @relation(fields: [generationId], references: [id], onDelete: Cascade)
+  thumbs       String?    // "up" or "down"
+  rating       Int?       // 1-5
+  comment      String?
+  createdAt    DateTime   @default(now())
+}
+
+model Template {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  roomType    String
+  colourPreference String
+  budget      Float
+  primaryContext String
+  requirements String
+  constraints  String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
